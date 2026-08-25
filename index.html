@@ -624,7 +624,7 @@ details.drill>*:not(summary){margin:0 16px 16px}
 <section class="sheet" id="sh02" data-title="Contents">
   <div class="body">
     <span class="eyebrow">Contents</span>
-    <h2>Thirty-two sheets. Every figure carries its derivation.</h2>
+    <h2><span id="sheet-count">Thirty-two</span> sheets. Every figure carries its derivation.</h2>
     <nav class="idx" id="idx" aria-label="Sheet index"></nav>
     <p class="note">
       <strong>Rev D changes what Rev C sized, not what Rev C claimed.</strong>
@@ -2112,6 +2112,18 @@ details.drill>*:not(summary){margin:0 16px 16px}
     if (tb){
       tb.innerHTML = '<div class="no">'+n+'</div><div>'+t+
         '</div><div>Ridgeline</div><div>Rev D</div>';
+    }
+
+    /* keep the contents headline's sheet count honest */
+    if(i===0){
+      var W=["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten",
+             "Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen",
+             "Eighteen","Nineteen","Twenty"],
+          T=["","","Twenty","Thirty","Forty","Fifty"],
+          c=sheets.length,
+          word = c<=20 ? W[c] : T[Math.floor(c/10)] + (c%10 ? "-"+W[c%10].toLowerCase() : ""),
+          el=document.getElementById("sheet-count");
+      if(el && word) el.textContent = word;
     }
 
     /* resolve every cross-reference to this sheet's live number */
